@@ -1,0 +1,113 @@
+** start of index.html **
+
+\<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Palindrome Checker</h1>
+        <input type="text" id="text-input" placeholder="Enter text to check">
+        <button id="check-btn">Check</button>
+        <p id="result"></p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+** end of index.html **
+
+** start of styles.css **
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #333;
+    word-break: break-word;
+}
+
+
+** end of styles.css **
+
+** start of script.js **
+
+const textInput = document.getElementById('text-input');
+const checkBtn = document.getElementById('check-btn');
+const resultDiv = document.getElementById('result');
+
+checkBtn.addEventListener('click', () => {
+    const text = textInput.value.trim();
+
+    if (text === '') {
+        alert("Please input a value");
+        return;
+    }
+
+    // Remove all non-alphanumeric characters and convert to lowercase
+    const cleanedText = text.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+    const reversedText = cleanedText.split('').reverse().join('');
+
+    if (cleanedText === reversedText) {
+        resultDiv.textContent = `${text} is a palindrome`;
+    } else {
+        resultDiv.textContent = `${text} is not a palindrome`;
+    }
+});
+
+
+** end of script.js **
+
